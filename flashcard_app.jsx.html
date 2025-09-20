@@ -1,0 +1,660 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #cbaa65; background-color: #17171a}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #599e60; background-color: #17171a}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #aeb0b7; background-color: #17171a}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #acacac; background-color: #17171a}
+    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #c37b5a; background-color: #17171a}
+    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #cbaa65; background-color: #17171a; min-height: 16.0px}
+    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #676b72; background-color: #17171a}
+    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #676b72; background-color: #17171a; min-height: 16.0px}
+    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #b965ac; background-color: #17171a}
+    p.p10 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #aeb0b7; background-color: #17171a; min-height: 16.0px}
+    p.p11 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #599e60; background-color: #17171a; min-height: 16.0px}
+    p.p12 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #b965ad; background-color: #17171a}
+    p.p13 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #4795f2; background-color: #17171a}
+    p.p14 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; color: #599e60; background-color: #1f2e31}
+    span.s1 {color: #acacac}
+    span.s2 {color: #599e60}
+    span.s3 {color: #cbaa65}
+    span.s4 {color: #aeb0b7}
+    span.s5 {color: #c37b5a}
+    span.s6 {color: #4795f2}
+    span.s7 {color: #269da9}
+    span.s8 {color: #676b72}
+    span.s9 {color: #b965ac}
+    span.s10 {color: #b965ad}
+    span.s11 {background-color: #17171a}
+    span.s12 {color: #aeb0b7; background-color: #17171a}
+    span.s13 {color: #b965ad; background-color: #17171a}
+    span.s14 {background-color: #1f2e31}
+    span.s15 {color: #b965ac; background-color: #17171a}
+    span.s16 {color: #269da9; background-color: #17171a}
+    span.s17 {color: #4795f2; background-color: #17171a}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE <span class="s1">html</span>&gt;</p>
+<p class="p1">&lt;html <span class="s1">lang</span><span class="s2">="en"</span>&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta <span class="s1">charset</span><span class="s2">="UTF-8"</span>&gt;</p>
+<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;meta </span><span class="s1">name</span>="viewport" <span class="s1">content</span>="width=device-width, initial-scale=1.0"<span class="s3">&gt;</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;<span class="s4">AI Flashcard App</span>&lt;/title&gt;</p>
+<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;script </span><span class="s1">src</span>="https://cdn.tailwindcss.com"<span class="s3">&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span></span><span class="s5">@import </span><span class="s3">url</span><span class="s4">(</span>'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap'<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s3">body </span>{</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">font-family</span>: <span class="s2">'Inter'</span>, <span class="s2">sans-serif</span>;</p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span>background-color<span class="s4">: </span><span class="s6">#f0f4f8</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">color</span>: <span class="s6">#1a202c</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">display</span>: <span class="s2">flex</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">justify-content</span>: <span class="s2">center</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">align-items</span>: <span class="s2">center</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">min-height</span>: <span class="s7">100</span><span class="s2">vh</span>;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>.<span class="s3">container </span>{</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">max-width</span>: <span class="s7">900</span><span class="s2">px</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">width</span>: <span class="s7">100</span>%;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">padding</span>: <span class="s7">2</span><span class="s2">rem</span>;</p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span>background-color<span class="s4">: </span><span class="s2">white</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">border-radius</span>: <span class="s7">1.5</span><span class="s2">rem</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">box-shadow</span>: <span class="s7">0 10</span><span class="s2">px </span><span class="s7">25</span><span class="s2">px </span>-<span class="s7">5</span><span class="s2">px </span><span class="s3">rgba</span>(<span class="s7">0</span>, <span class="s7">0</span>, <span class="s7">0</span>, <span class="s7">0.1</span>), <span class="s7">0 10</span><span class="s2">px </span><span class="s7">10</span><span class="s2">px </span>-<span class="s7">5</span><span class="s2">px </span><span class="s3">rgba</span>(<span class="s7">0</span>, <span class="s7">0</span>, <span class="s7">0</span>, <span class="s7">0.04</span>);</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s1">transition</span><span class="s4">: </span>all <span class="s7">0.3</span>s ease-in-out<span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>.<span class="s3">fade-in </span>{</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s1">animation</span><span class="s4">: </span>fadeIn <span class="s7">0.5</span>s ease-in-out<span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p5"><span class="s4"><span class="Apple-converted-space">        </span></span>@keyframes <span class="s3">fadeIn </span><span class="s4">{</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s3">from </span>{ <span class="s1">opacity</span>: <span class="s7">0</span>; <span class="s1">transform</span>: <span class="s3">translateY</span>(<span class="s7">10</span><span class="s2">px</span>); }</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s3">to </span>{ <span class="s1">opacity</span>: <span class="s7">1</span>; <span class="s1">transform</span>: <span class="s3">translateY</span>(<span class="s7">0</span>); }</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>.<span class="s3">flashcard </span>{</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">min-height</span>: <span class="s7">300</span><span class="s2">px</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">perspective</span>: <span class="s7">1000</span><span class="s2">px</span>;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">        </span>.</span>flashcard-inner <span class="s4">{</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">width</span>: <span class="s7">100</span>%;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">height</span>: <span class="s7">100</span>%;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">transition</span>: <span class="s2">transform </span><span class="s7">0.6</span><span class="s2">s</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">transform-style</span>: <span class="s2">preserve-3d</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">position</span>: <span class="s2">relative</span>;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">        </span>.</span>flashcard-inner<span class="s4">.</span>is-flipped <span class="s4">{</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">transform</span>: <span class="s3">rotateY</span>(<span class="s7">180</span><span class="s2">deg</span>);</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">        </span>.</span>flashcard-face <span class="s4">{</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">position</span>: <span class="s2">absolute</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">width</span>: <span class="s7">100</span>%;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">height</span>: <span class="s7">100</span>%;</p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span>-webkit-backface-visibility<span class="s4">: </span><span class="s2">hidden</span><span class="s4">;</span></p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span>backface-visibility<span class="s4">: </span><span class="s2">hidden</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">border-radius</span>: <span class="s7">1</span><span class="s2">rem</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">box-shadow</span>: <span class="s7">0 4</span><span class="s2">px </span><span class="s7">6</span><span class="s2">px </span>-<span class="s7">1</span><span class="s2">px </span><span class="s3">rgba</span>(<span class="s7">0</span>, <span class="s7">0</span>, <span class="s7">0</span>, <span class="s7">0.1</span>), <span class="s7">0 2</span><span class="s2">px </span><span class="s7">4</span><span class="s2">px </span>-<span class="s7">1</span><span class="s2">px </span><span class="s3">rgba</span>(<span class="s7">0</span>, <span class="s7">0</span>, <span class="s7">0</span>, <span class="s7">0.06</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">padding</span>: <span class="s7">2</span><span class="s2">rem</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">display</span>: <span class="s2">flex</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">align-items</span>: <span class="s2">center</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">justify-content</span>: <span class="s2">center</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">text-align</span>: <span class="s2">center</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">font-size</span>: <span class="s7">1.5</span><span class="s2">rem</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">font-weight</span>: <span class="s7">500</span>;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">        </span>.</span>flashcard-front <span class="s4">{</span></p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span>background-color<span class="s4">: </span><span class="s6">#4a90e2</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">color</span>: <span class="s2">white</span>;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">        </span>.</span>flashcard-back <span class="s4">{</span></p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span>background-color<span class="s4">: </span><span class="s6">#ffffff</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">color</span>: <span class="s6">#1a202c</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">transform</span>: <span class="s3">rotateY</span>(<span class="s7">180</span><span class="s2">deg</span>);</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>.<span class="s3">tooltip </span>{</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">position</span>: <span class="s2">relative</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">display</span>: <span class="s2">inline-block</span>;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">        </span>.</span>tooltip <span class="s4">.</span>tooltiptext <span class="s4">{</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">visibility</span>: <span class="s2">hidden</span>;</p>
+<p class="p4"><span class="s4"><span class="Apple-converted-space">            </span></span>background-color<span class="s4">: </span><span class="s6">#333</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">color</span>: <span class="s6">#fff</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">text-align</span>: <span class="s2">center</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">border-radius</span>: <span class="s7">6</span><span class="s2">px</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">padding</span>: <span class="s7">5</span><span class="s2">px </span><span class="s7">8</span><span class="s2">px</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">position</span>: <span class="s2">absolute</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">z-index</span>: <span class="s7">1</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">bottom</span>: <span class="s7">125</span>%;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">left</span>: <span class="s7">50</span>%;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">transform</span>: <span class="s3">translateX</span>(-<span class="s7">50</span>%);</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">opacity</span>: <span class="s7">0</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">transition</span>: <span class="s2">opacity </span><span class="s7">0.3</span><span class="s2">s</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">white-space</span>: <span class="s2">nowrap</span>;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">        </span>.</span>tooltip<span class="s4">:</span>hover <span class="s4">.</span>tooltiptext <span class="s4">{</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">visibility</span>: <span class="s2">visible</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s1">opacity</span>: <span class="s7">1</span>;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">    </span></span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><span class="s3">&lt;body </span><span class="s1">class</span>="bg-gray-100 flex items-center justify-center min-h-screen p-4"<span class="s3">&gt;</span></p>
+<p class="p6"><br></p>
+<p class="p2"><span class="s3"><span class="Apple-converted-space">    </span>&lt;div </span><span class="s1">id</span>="app" <span class="s1">class</span>="container"<span class="s3">&gt;</span></p>
+<p class="p7"><span class="s3"><span class="Apple-converted-space">        </span></span>&lt;!-- Application UI will be rendered here by JavaScript --&gt;</p>
+<p class="p2"><span class="s8"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;h1 </span><span class="s1">class</span>="text-3xl font-bold text-center mb-6 text-gray-800"<span class="s3">&gt;</span><span class="s4">Flashcard App</span><span class="s3">&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s3"><span class="Apple-converted-space">        </span>&lt;div </span><span class="s1">id</span>="content" <span class="s1">class</span>="text-center"<span class="s3">&gt;</span></p>
+<p class="p7"><span class="s3"><span class="Apple-converted-space">            </span></span>&lt;!-- Content will be dynamically inserted here --&gt;</p>
+<p class="p7"><span class="Apple-converted-space">        </span><span class="s3">&lt;/div&gt;</span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p6"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p7"><span class="s3"><span class="Apple-converted-space">        </span></span>// *** WARNING: In a production app, the API key must be secured on a backend server. ***</p>
+<p class="p7"><span class="Apple-converted-space">        </span><span class="s5">const </span><span class="s9"><i>API_KEY </i></span><span class="s4">= </span><span class="s2">"YOUR_GEMINI_API_KEY"</span><span class="s4">; </span>// REPLACE WITH YOUR KEY</p>
+<p class="p8"><br></p>
+<p class="p7"><span class="Apple-converted-space">        </span>// --- Core Application State ---</p>
+<p class="p7"><span class="Apple-converted-space">        </span><span class="s5">let </span><span class="s9"><i>decks </i></span><span class="s4">= [];</span></p>
+<p class="p9"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s5">let </span><i>currentView </i><span class="s4">= </span><span class="s2">'dashboard'</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">let </span><span class="s9"><i>loading </i></span>= <span class="s5">false</span>;</p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s5">let </span><span class="s9"><i>userId </i></span><span class="s4">= </span><span class="s2">'user_abc'</span><span class="s4">; </span>// In a real app, this would be dynamically set after authentication</p>
+<p class="p9"><span class="s8"><span class="Apple-converted-space">        </span></span><span class="s5">let </span><i>currentDeck </i><span class="s4">= </span><span class="s5">null</span><span class="s4">;</span></p>
+<p class="p9"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s5">let </span><i>currentCardIndex </i><span class="s4">= </span><span class="s7">0</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">let </span><span class="s9"><i>isFlipped </i></span>= <span class="s5">false</span>;</p>
+<p class="p9"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s5">let </span><i>flashcardToEdit </i><span class="s4">= </span><span class="s5">null</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">let </span><span class="s9"><i>isEditing </i></span>= <span class="s5">false</span>;</p>
+<p class="p9"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s5">let </span><i>clipboardMessage </i><span class="s4">= </span><span class="s2">''</span><span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">let </span><span class="s9"><i>showModal </i></span>= <span class="s5">false</span>;</p>
+<p class="p9"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s5">let </span><i>modalMessage </i><span class="s4">= </span><span class="s2">''</span><span class="s4">;</span></p>
+<p class="p10"><br></p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">        </span></span>// --- Utility Functions ---</p>
+<p class="p3"><span class="s8"><span class="Apple-converted-space">        </span></span><span class="s5">async function </span><span class="s6">fetchWithExponentialBackoff</span>(url, payload, retries = <span class="s7">3</span>, method = <span class="s2">'POST'</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">for </span>(<span class="s5">let </span>i = <span class="s7">0</span>; i &lt; retries; i++) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">try </span>{</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s5">const </span>response = <span class="s5">await </span><span class="s6">fetch</span>(url, {</p>
+<p class="p3"><span class="Apple-converted-space">                        </span><span class="s10">method</span>: method,</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                        </span></span><span class="s10">headers</span><span class="s4">: { </span>'Content-Type'<span class="s4">: </span>'application/json' <span class="s4">},</span></p>
+<p class="p3"><span class="Apple-converted-space">                        </span><span class="s10">body</span>: <span class="s9"><i>JSON</i></span>.<span class="s6">stringify</span>(payload)</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s5">if </span>(response.<span class="s10">status </span>=== <span class="s7">200</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                        </span><span class="s5">return await </span>response.<span class="s6">json</span>();</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>} <span class="s5">else if </span>(response.<span class="s10">status </span>=== <span class="s7">429 </span>&amp;&amp; i &lt; retries - <span class="s7">1</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                        </span><span class="s5">const </span>delay = (<span class="s7">2 </span>** i) * <span class="s7">1000 </span>+ <span class="s9"><i>Math</i></span>.<span class="s6">random</span>() * <span class="s7">1000</span>;</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                        </span></span><span class="s9"><i>console</i></span><span class="s4">.</span><span class="s6">log</span><span class="s4">(</span>`Rate limit exceeded. Retrying in <span class="s4">${delay.</span><span class="s6">toFixed</span><span class="s4">(</span><span class="s7">2</span><span class="s4">)}</span>ms...`<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                        </span><span class="s5">await new </span><span class="s6">Promise</span>(resolve =&gt; <span class="s6">setTimeout</span>(resolve, delay));</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>} <span class="s5">else </span>{</p>
+<p class="p3"><span class="Apple-converted-space">                        </span><span class="s5">throw new </span><span class="s6">Error</span>(<span class="s2">`API Error: </span>${response.<span class="s10">status</span>}<span class="s2"> - </span>${response.<span class="s10">statusText</span>}<span class="s2">`</span>);</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p3"><span class="Apple-converted-space">                </span>} <span class="s5">catch </span>(error) {</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s5">if </span>(i === retries - <span class="s7">1</span>) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                        </span></span><span class="s9"><i>console</i></span><span class="s4">.</span><span class="s6">error</span><span class="s4">(</span>"API call failed after multiple retries:"<span class="s4">, error);</span></p>
+<p class="p3"><span class="Apple-converted-space">                        </span><span class="s5">throw </span>error;</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s5">const </span>delay = (<span class="s7">2 </span>** i) * <span class="s7">1000 </span>+ <span class="s9"><i>Math</i></span>.<span class="s6">random</span>() * <span class="s7">1000</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s9"><i>console</i></span>.<span class="s6">log</span>(<span class="s2">`Request failed. Retrying in </span>${delay.<span class="s6">toFixed</span>(<span class="s7">2</span>)}<span class="s2">ms...`</span>);</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s5">await new </span><span class="s6">Promise</span>(resolve =&gt; <span class="s6">setTimeout</span>(resolve, delay));</p>
+<p class="p3"><span class="Apple-converted-space">                </span>}</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">async function </span><span class="s6">copyToClipboard</span>(text) {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">try </span>{</p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">                </span></span>// Using clipboard.writeText() is ideal, but may not work in iframes</p>
+<p class="p7"><span class="Apple-converted-space">                </span>// Use execCommand for broader compatibility in this environment</p>
+<p class="p7"><span class="Apple-converted-space">                </span><span class="s5">const </span><span class="s4">el = </span><span class="s9"><i>document</i></span><span class="s4">.</span><span class="s6">createElement</span><span class="s4">(</span><span class="s2">'textarea'</span><span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                </span>el.<span class="s10">value </span>= text;</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>document</i></span>.<span class="s10">body</span>.<span class="s6">appendChild</span>(el);</p>
+<p class="p3"><span class="Apple-converted-space">                </span>el.<span class="s6">select</span>();</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>document</i></span>.<span class="s6">execCommand</span>(<span class="s2">'copy'</span>);</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>document</i></span>.<span class="s10">body</span>.<span class="s6">removeChild</span>(el);</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>clipboardMessage </i></span>= <span class="s2">'Copied!'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s6">setTimeout</span>(() =&gt; {</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s9"><i>clipboardMessage </i></span>= <span class="s2">''</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">                </span>}, <span class="s7">1500</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">catch </span>(err) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>console</i></span>.<span class="s6">error</span>(<span class="s2">'Could not copy text: '</span>, err);</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span><span class="s6">showCustomModal</span>(message) {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s9"><i>modalMessage </i></span>= message;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s9"><i>showModal </i></span>= <span class="s5">true</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s6">setTimeout</span>(() =&gt; {</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>showModal </i></span>= <span class="s5">false</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>modalMessage </i></span>= <span class="s2">''</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}, <span class="s7">2500</span>);</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">        </span></span>// --- Data Management Functions (Simulated) ---</p>
+<p class="p5"><span class="s8"><span class="Apple-converted-space">        </span></span>function <span class="s6">saveDecks</span><span class="s4">() {</span></p>
+<p class="p9"><span class="s4"><span class="Apple-converted-space">            </span></span><i>localStorage</i><span class="s4">.</span><span class="s6">setItem</span><span class="s4">(</span><span class="s2">`decks_</span><span class="s4">${</span><i>userId</i><span class="s4">}</span><span class="s2">`</span><span class="s4">, </span><i>JSON</i><span class="s4">.</span><span class="s6">stringify</span><span class="s4">(</span><i>decks</i><span class="s4">));</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span><span class="s6">loadDecks</span>() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>savedDecks = <span class="s9"><i>localStorage</i></span>.<span class="s6">getItem</span>(<span class="s2">`decks_</span>${<span class="s9"><i>userId</i></span>}<span class="s2">`</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(savedDecks) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>decks </i></span>= <span class="s9"><i>JSON</i></span>.<span class="s6">parse</span>(savedDecks);</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">        </span></span>// --- AI API Call ---</p>
+<p class="p3"><span class="s8"><span class="Apple-converted-space">        </span></span><span class="s5">async function </span><span class="s6">generateFlashcards</span>(text, count = <span class="s7">5</span>) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s5">const </span><span class="s4">systemPrompt = </span>`You are a helpful study assistant for students in classes 6-12. Your task is to extract <span class="s4">${count}</span> key concepts, definitions, and facts from the provided text and convert them into a set of flashcards. Each flashcard must have a "question" and an "answer". The output must be a single JSON array of objects, where each object has a 'front' key for the question and a 'back' key for the answer.</p>
+<p class="p11"><br></p>
+<p class="p2"><span class="Apple-converted-space">            </span>Example JSON format:</p>
+<p class="p2"><span class="Apple-converted-space">            </span>[</p>
+<p class="p2"><span class="Apple-converted-space">              </span>{ "front": "Question 1", "back": "Answer 1" },</p>
+<p class="p2"><span class="Apple-converted-space">              </span>{ "front": "Question 2", "back": "Answer 2" }</p>
+<p class="p2"><span class="Apple-converted-space">            </span>]</p>
+<p class="p11"><br></p>
+<p class="p2"><span class="Apple-converted-space">            </span>Ensure the questions are clear and the answers are concise.`<span class="s4">;</span></p>
+<p class="p10"><br></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s5">const </span><span class="s4">userQuery = </span>`Generate flashcards from the following text:<span class="s5">\n\n</span><span class="s4">${text}</span>`<span class="s4">;</span></p>
+<p class="p10"><br></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s5">const </span><span class="s4">url = </span>`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=<span class="s4">${</span><span class="s9"><i>API_KEY</i></span><span class="s4">}</span>`<span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>payload = {</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s10">contents</span>: [{ <span class="s10">parts</span>: [{ <span class="s10">text</span>: userQuery }] }],</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s10">systemInstruction</span>: { <span class="s10">parts</span>: [{ <span class="s10">text</span>: systemPrompt }] },</p>
+<p class="p12"><span class="s4"><span class="Apple-converted-space">                </span></span>generationConfig<span class="s4">: { </span>responseMimeType<span class="s4">: </span><span class="s2">"application/json" </span><span class="s4">}</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span>};</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>result = <span class="s5">await </span><span class="s6">fetchWithExponentialBackoff</span>(url, payload);</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>content = result?.<span class="s10">candidates</span>?.[<span class="s7">0</span>]?.<span class="s10">content</span>?.<span class="s10">parts</span>?.[<span class="s7">0</span>]?.<span class="s10">text</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(content) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">try </span>{</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s5">const </span>parsedCards = <span class="s9"><i>JSON</i></span>.<span class="s6">parse</span>(content);</p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s5">return </span>parsedCards;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>} <span class="s5">catch </span>(e) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s9"><i>console</i></span><span class="s4">.</span><span class="s6">error</span><span class="s4">(</span>"Failed to parse JSON from AI response:"<span class="s4">, e);</span></p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                    </span></span><span class="s6">showCustomModal</span><span class="s4">(</span>"Failed to generate flashcards. Please try again with different text."<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                    </span><span class="s5">return </span>[];</p>
+<p class="p3"><span class="Apple-converted-space">                </span>}</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">return </span>[];</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">        </span></span>// --- UI Rendering Functions ---</p>
+<p class="p13"><span class="s8"><span class="Apple-converted-space">        </span></span><span class="s5">function </span>renderDashboard<span class="s4">() {</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">let </span>html = <span class="s2">`</span></p>
+<p class="p14"><span class="Apple-converted-space">                </span>&lt;div class="fade-in"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-bold text-gray-700 mb-4"&gt;My Decks&lt;/h2&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">            </span><span class="s11">`</span><span class="s12">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(<span class="s9"><i>decks</i></span>.<span class="s10">length </span>=== <span class="s7">0</span>) {</p>
+<p class="p14"><span class="s12"><span class="Apple-converted-space">                </span>html += </span><span class="s11">`</span>&lt;p class="text-gray-500 col-span-full text-center"&gt;You don't have any decks yet. Create one to get started!&lt;/p&gt;<span class="s11">`</span><span class="s12">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">else </span>{</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s9"><i>decks</i></span>.<span class="s6">forEach</span>((deck, index) =&gt; {</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>html += <span class="s2">`</span></p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;div class="bg-blue-50 p-6 rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-shadow duration-300 transform hover:scale-105" onclick="handleViewDeck(<span class="s12">${index}</span><span class="s13">)</span><span class="s11">"&gt;</span></p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-xl font-semibold text-blue-700 mb-2"&gt;<span class="s4">${deck.</span><span class="s10">name</span><span class="s4">}</span><span class="s14">&lt;/h3&gt;</span></p>
+<p class="p14"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;<span class="s12">${deck.cards.</span><span class="s13">length</span><span class="s12">}</span> cards&lt;/p&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span><span class="s11">`</span><span class="s12">;</span></p>
+<p class="p3"><span class="Apple-converted-space">                </span>});</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">            </span>html += <span class="s2">`</span></p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;button class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50" onclick="handleCreateDeck()"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>Create New Deck</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p14"><span class="Apple-converted-space">            </span><span class="s11">`</span><span class="s12">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s9"><i>document</i></span>.<span class="s6">getElementById</span>(<span class="s2">'content'</span>).<span class="s10">innerHTML </span>= html;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p13"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s5">function </span>renderCreateDeck<span class="s4">() {</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s9"><i>document</i></span>.<span class="s6">getElementById</span>(<span class="s2">'content'</span>).<span class="s10">innerHTML </span>= <span class="s2">`</span></p>
+<p class="p14"><span class="Apple-converted-space">                </span>&lt;div class="fade-in max-w-lg mx-auto"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-bold text-gray-700 mb-4"&gt;Create New Deck&lt;/h2&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-xl shadow-md"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="deckNameInput" placeholder="Enter deck name" class="w-full px-4 py-3 mb-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-semibold text-gray-700 mb-3"&gt;AI-Powered Flashcard Generation&lt;/h3&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;textarea id="aiTextInput" placeholder="Paste text from an NCERT book here..." rows="8" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none transition-shadow"&gt;&lt;/textarea&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-2 my-4"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                            </span>&lt;label for="cardCount" class="text-gray-600"&gt;Number of cards to generate:&lt;/label&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                            </span>&lt;input type="number" id="cardCount" value="5" min="1" max="20" class="w-16 px-2 py-1 text-center rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;button id="generateBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50" onclick="handleGenerateFlashcards()"&gt;</p>
+<p class="p2"><span class="s14"><span class="Apple-converted-space">                            </span></span><span class="s4">${</span><span class="s9"><i>loading </i></span><span class="s4">? </span>'Generating...' <span class="s4">: </span>'Auto-Generate Flashcards'<span class="s4">}</span></p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span><span class="s12">${</span><span class="s15"><i>loading </i></span><span class="s12">? </span><span class="s11">`</span>&lt;div class="mt-4 text-center text-gray-500"&gt;Generating flashcards... please wait.&lt;/div&gt;<span class="s11">` </span><span class="s12">: </span><span class="s11">''</span><span class="s12">}</span></p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;div class="text-center mt-4 text-gray-500"&gt;or&lt;/div&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;button class="w-full mt-4 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleManualDeck()"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                            </span>Create Manually</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDashboard()"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                            </span>Back to Dashboard</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p14"><span class="Apple-converted-space">            </span><span class="s11">`</span><span class="s12">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p13"><span class="s4"><span class="Apple-converted-space">        </span></span><span class="s5">function </span>renderManualDeck<span class="s4">() {</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s9"><i>document</i></span>.<span class="s6">getElementById</span>(<span class="s2">'content'</span>).<span class="s10">innerHTML </span>= <span class="s2">`</span></p>
+<p class="p14"><span class="Apple-converted-space">                </span>&lt;div class="fade-in max-w-lg mx-auto"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-bold text-gray-700 mb-4"&gt;Create Manually&lt;/h2&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-xl shadow-md"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="deckNameManual" placeholder="Enter deck name" class="w-full px-4 py-3 mb-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                        </span>&lt;div id="manualCardsContainer" class="space-y-4"&gt;</p>
+<p class="p2"><span class="s14"><span class="Apple-converted-space">                            </span></span>&lt;!-- Cards will be added here --&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50" onclick="addManualCard()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>Add Card</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50" onclick="saveManualDeck()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>Save Deck</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDashboard()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>Back to Dashboard</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>`<span class="s4">;</span></p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">            </span>addManualCard(); </span>// Add the first card by default</p>
+<p class="p7"><span class="Apple-converted-space">        </span><span class="s4">}</span></p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>renderStudyDeck() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(!currentDeck || currentDeck.cards.length === <span class="s7">0</span>) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                </span>showCustomModal(</span>"This deck is empty. Please add some cards."<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                </span>currentView = <span class="s2">'dashboard'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">return</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>card = currentDeck.cards[currentCardIndex];</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>content = isFlipped ? card.back : card.front;</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span>document.getElementById(<span class="s2">'content'</span>).innerHTML = <span class="s2">`</span></p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="fade-in max-w-md mx-auto"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-bold text-gray-700 mb-4 text-center"&gt;Study Deck: <span class="s4">${currentDeck.name}</span>&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;div class="relative flashcard" onclick="handleFlip()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;div id="flashcardInner" class="flashcard-inner <span class="s4">${isFlipped ? </span>'is-flipped' <span class="s4">: </span>''<span class="s4">}</span>"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;div class="flashcard-face flashcard-front"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                </span>&lt;div class="p-4"&gt;<span class="s4">${card.front}</span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;div class="flashcard-face flashcard-back"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                </span>&lt;div class="p-4"&gt;<span class="s4">${card.back}</span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-center mt-6"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handlePrevCard()"&gt;Prev&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;span class="text-lg font-medium text-gray-600"&gt;<span class="s4">${currentCardIndex + </span><span class="s7">1</span><span class="s4">}</span> / <span class="s4">${currentDeck.cards.length}</span>&lt;/span&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50" onclick="handleNextCard()"&gt;Next&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDashboard()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>Exit Study Mode</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>`<span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>renderEditDeck() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>document.getElementById(<span class="s2">'content'</span>).innerHTML = <span class="s2">`</span></p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="fade-in max-w-lg mx-auto"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-bold text-gray-700 mb-4"&gt;Editing Deck: <span class="s4">${currentDeck.name}</span>&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-xl shadow-md"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;div id="editCardsContainer" class="space-y-4"&gt;</p>
+<p class="p3"><span class="s2"><span class="Apple-converted-space">                            </span></span>${currentDeck.cards.map((card, index) =&gt; <span class="s2">`</span></p>
+<p class="p2"><span class="Apple-converted-space">                                </span>&lt;div class="bg-gray-100 p-4 rounded-lg border border-gray-200"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                    </span>&lt;h4 class="font-semibold text-sm text-gray-700 mb-2"&gt;Card <span class="s4">${</span><span class="s10">index </span><span class="s4">+ </span><span class="s7">1</span><span class="s4">}</span>&lt;/h4&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                    </span>&lt;input type="text" id="front-<span class="s4">${</span><span class="s10">index</span><span class="s4">}</span>" value="<span class="s4">${card.</span><span class="s10">front</span><span class="s4">}</span>" placeholder="Front of card" class="w-full px-3 py-2 mb-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                    </span>&lt;input type="text" id="back-<span class="s4">${</span><span class="s10">index</span><span class="s4">}</span>" value="<span class="s4">${card.</span><span class="s6">back</span><span class="s4">}</span>" placeholder="Back of card" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                    </span>&lt;div class="flex justify-end mt-2"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                        </span>&lt;button class="text-red-500 hover:text-red-700 font-medium text-sm" onclick="removeCardFromEdit(<span class="s4">${</span><span class="s10">index</span><span class="s4">}</span>)"&gt;Remove&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>`<span class="s4">).join(</span>''<span class="s4">)}</span></p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50" onclick="saveEditedDeck()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>Save Changes</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDeckList()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>Cancel</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>`<span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>renderApp() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>appElement = document.getElementById(<span class="s2">'app'</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">let </span>modalHtml = <span class="s2">''</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(showModal) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span>modalHtml = <span class="s2">`</span></p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;div class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white p-6 rounded-xl shadow-lg transform scale-100 transition-transform duration-300 ease-in-out"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;p class="text-center text-lg font-semibold"&gt;<span class="s4">${modalMessage}</span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>`<span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(currentView === <span class="s2">'dashboard'</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderDashboard();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">else if </span>(currentView === <span class="s2">'createDeck'</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderCreateDeck();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">else if </span>(currentView === <span class="s2">'manualDeck'</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderManualDeck();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">else if </span>(currentView === <span class="s2">'studyDeck'</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderStudyDeck();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">else if </span>(currentView === <span class="s2">'deckList'</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderDeckList();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">else if </span>(currentView === <span class="s2">'editDeck'</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderEditDeck();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">            </span>appElement.innerHTML += modalHtml;</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">        </span></span>// --- Event Handlers ---</p>
+<p class="p3"><span class="s8"><span class="Apple-converted-space">        </span></span><span class="s5">function </span>handleCreateDeck() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'createDeck'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleManualDeck() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'manualDeck'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span>async <span class="s5">function </span>handleGenerateFlashcards() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>text = document.getElementById(<span class="s2">'aiTextInput'</span>).value;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>deckName = document.getElementById(<span class="s2">'deckNameInput'</span>).value;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>count = parseInt(document.getElementById(<span class="s2">'cardCount'</span>).value, <span class="s7">10</span>);</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(!deckName) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                </span>showCustomModal(</span>"Please enter a name for the new deck."<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">return</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(!text) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                </span>showCustomModal(</span>"Please paste some text to generate flashcards."<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">return</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span>loading = <span class="s5">true</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderCreateDeck();</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">try </span>{</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">const </span>newCards = await generateFlashcards(text, count);</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">if </span>(newCards.length &gt; <span class="s7">0</span>) {</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>decks.push({ name: deckName, cards: newCards });</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>saveDecks();</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                    </span>showCustomModal(</span>"Flashcards generated and saved successfully!"<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                    </span>currentView = <span class="s2">'dashboard'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>}</p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">catch </span>(error) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                </span>showCustomModal(</span>"Failed to generate flashcards. Please check your API key and try again."<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span>} <span class="s5">finally </span>{</p>
+<p class="p3"><span class="Apple-converted-space">                </span>loading = <span class="s5">false</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>addManualCard() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>container = document.getElementById(<span class="s2">'manualCardsContainer'</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>newCardIndex = container.children.length;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>cardHtml = <span class="s2">`</span></p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="bg-gray-100 p-4 rounded-lg border border-gray-200"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;h4 class="font-semibold text-sm text-gray-700 mb-2"&gt;Card <span class="s4">${newCardIndex + </span><span class="s7">1</span><span class="s4">}</span>&lt;/h4&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="front-manual-<span class="s4">${newCardIndex}</span>" placeholder="Front of card" class="w-full px-3 py-2 mb-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="back-manual-<span class="s4">${newCardIndex}</span>" placeholder="Back of card" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-end mt-2"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="text-red-500 hover:text-red-700 font-medium text-sm" onclick="this.parentElement.parentElement.remove()"&gt;Remove&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>`<span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">            </span>container.insertAdjacentHTML(<span class="s2">'beforeend'</span>, cardHtml);</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>saveManualDeck() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>deckName = document.getElementById(<span class="s2">'deckNameManual'</span>).value;</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(!deckName) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                </span>showCustomModal(</span>"Please enter a name for your deck."<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">return</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>manualCards = [];</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>cardElements = document.querySelectorAll(<span class="s2">'#manualCardsContainer &gt; div'</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span>cardElements.forEach((cardEl, index) =&gt; {</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">const </span>front = document.getElementById(<span class="s2">`front-manual-</span>${<span class="s10">index</span>}<span class="s2">`</span>).value;</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">const </span>back = document.getElementById(<span class="s2">`back-manual-</span>${<span class="s10">index</span>}<span class="s2">`</span>).value;</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">if </span>(front || back) {</p>
+<p class="p3"><span class="Apple-converted-space">                    </span>manualCards.push({ front, back });</p>
+<p class="p3"><span class="Apple-converted-space">                </span>}</p>
+<p class="p3"><span class="Apple-converted-space">            </span>});</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">if </span>(manualCards.length === <span class="s7">0</span>) {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">                </span>showCustomModal(</span>"Please add at least one card to save the deck."<span class="s4">);</span></p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">return</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">            </span>decks.push({ name: deckName, cards: manualCards });</p>
+<p class="p3"><span class="Apple-converted-space">            </span>saveDecks();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>showCustomModal(<span class="s2">"Deck saved successfully!"</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'dashboard'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleViewDeck(index) {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentDeck = decks[index];</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'deckList'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>renderDeckList() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>document.getElementById(<span class="s2">'content'</span>).innerHTML = <span class="s2">`</span></p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;div class="fade-in max-w-lg mx-auto"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-bold text-gray-700 mb-4"&gt;Deck: <span class="s4">${</span><span class="s9"><i>currentDeck</i></span><span class="s4">.</span><span class="s10">name</span><span class="s4">}</span>&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-xl shadow-md"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between items-center mb-4"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-600"&gt;Total cards: <span class="s4">${</span><span class="s9"><i>currentDeck</i></span><span class="s4">.cards.</span><span class="s10">length</span><span class="s4">}</span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;div class="flex space-x-2"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                </span>&lt;button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md" onclick="handleStudyDeck()"&gt;Study&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                </span>&lt;button class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md" onclick="handleEditDeck()"&gt;Edit&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                                </span>&lt;button class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md" onclick="handleDeleteDeck()"&gt;Delete&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-4 max-h-96 overflow-y-auto"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span><span class="s4">${</span><span class="s9"><i>currentDeck</i></span><span class="s4">.cards.</span><span class="s6">map</span><span class="s4">((card, index) =&gt; </span>`</p>
+<p class="p14"><span class="Apple-converted-space">                                </span>&lt;div class="bg-gray-100 p-4 rounded-lg border border-gray-200"&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                                    </span>&lt;h4 class="font-semibold text-sm text-gray-700 mb-2"&gt;Card <span class="s12">${index + </span><span class="s16">1</span><span class="s12">}</span>&lt;/h4&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                                    </span>&lt;p class="text-gray-800 font-medium"&gt;Q: <span class="s12">${card.</span><span class="s13">front</span><span class="s12">}</span>&lt;/p&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                                    </span>&lt;p class="text-gray-600 text-sm"&gt;A: <span class="s12">${card.</span><span class="s17">back</span><span class="s12">}</span>&lt;/p&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p14"><span class="Apple-converted-space">                            </span><span class="s11">`</span><span class="s12">).</span><span class="s17">join</span><span class="s12">(</span><span class="s11">''</span><span class="s12">)}</span></p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDashboard()"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span>Back to Dashboard</p>
+<p class="p2"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span>`<span class="s4">;</span></p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleStudyDeck() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'studyDeck'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentCardIndex = <span class="s7">0</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>isFlipped = <span class="s5">false</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleFlip() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>isFlipped = !isFlipped;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleNextCard() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>isFlipped = <span class="s5">false</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentCardIndex = (currentCardIndex + <span class="s7">1</span>) % currentDeck.cards.length;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handlePrevCard() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>isFlipped = <span class="s5">false</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentCardIndex = (currentCardIndex - <span class="s7">1 </span>+ currentDeck.cards.length) % currentDeck.cards.length;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleDeleteDeck() {</p>
+<p class="p2"><span class="s4"><span class="Apple-converted-space">            </span></span><span class="s5">if </span><span class="s4">(confirm(</span>`Are you sure you want to delete the deck "<span class="s4">${</span><span class="s9"><i>currentDeck</i></span><span class="s4">.</span><span class="s10">name</span><span class="s4">}</span>"?`<span class="s4">)) {</span></p>
+<p class="p3"><span class="Apple-converted-space">                </span>decks = decks.filter(deck =&gt; deck.name !== currentDeck.name);</p>
+<p class="p3"><span class="Apple-converted-space">                </span>saveDecks();</p>
+<p class="p3"><span class="Apple-converted-space">                </span>currentDeck = <span class="s5">null</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>showCustomModal(<span class="s2">"Deck deleted successfully."</span>);</p>
+<p class="p3"><span class="Apple-converted-space">                </span>currentView = <span class="s2">'dashboard'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>}</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleEditDeck() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'editDeck'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>saveEditedDeck() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>editedCards = [];</p>
+<p class="p3"><span class="Apple-converted-space">            </span><span class="s5">const </span>cardElements = document.querySelectorAll(<span class="s2">'#editCardsContainer &gt; div'</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span>cardElements.forEach((cardEl, index) =&gt; {</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">const </span>front = document.getElementById(<span class="s2">`front-</span>${<span class="s10">index</span>}<span class="s2">`</span>).value;</p>
+<p class="p3"><span class="Apple-converted-space">                </span><span class="s5">const </span>back = document.getElementById(<span class="s2">`back-</span>${<span class="s10">index</span>}<span class="s2">`</span>).value;</p>
+<p class="p3"><span class="Apple-converted-space">                </span>editedCards.push({ front, back });</p>
+<p class="p3"><span class="Apple-converted-space">            </span>});</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentDeck.cards = editedCards;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>saveDecks();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>showCustomModal(<span class="s2">"Deck updated successfully!"</span>);</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'deckList'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>removeCardFromEdit(indexToRemove) {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentDeck.cards.splice(indexToRemove, <span class="s7">1</span>);</p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">            </span>renderEditDeck(); </span>// Re-render to update indices</p>
+<p class="p7"><span class="Apple-converted-space">        </span><span class="s4">}</span></p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleBackToDeckList() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'deckList'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p3"><span class="Apple-converted-space">        </span><span class="s5">function </span>handleBackToDashboard() {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentView = <span class="s2">'dashboard'</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>currentDeck = <span class="s5">null</span>;</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>}</p>
+<p class="p10"><br></p>
+<p class="p7"><span class="s4"><span class="Apple-converted-space">        </span></span>// --- Initialize App ---</p>
+<p class="p3"><span class="s8"><span class="Apple-converted-space">        </span></span>document.addEventListener(<span class="s2">'DOMContentLoaded'</span>, () =&gt; {</p>
+<p class="p3"><span class="Apple-converted-space">            </span>loadDecks();</p>
+<p class="p3"><span class="Apple-converted-space">            </span>renderApp();</p>
+<p class="p3"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="s4"><span class="Apple-converted-space">    </span></span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>

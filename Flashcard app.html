@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Flashcard App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease-in-out;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .flashcard {
+            min-height: 300px;
+            perspective: 1000px;
+        }
+        .flashcard-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        .flashcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        .flashcard-front {
+            background-color: #4a90e2;
+            color: white;
+        }
+        .flashcard-back {
+            background-color: #ffffff;
+            color: #1a202c;
+            transform: rotateY(180deg);
+        }
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div id="app" class="container">
+        <!-- Application UI will be rendered here by JavaScript -->
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Flashcard App</h1>
+        <div id="content" class="text-center">
+            <!-- Content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // *** WARNING: In a production app, the API key must be secured on a backend server. ***
+        const API_KEY = "AIzaSyDolgizPlRh8aFWEnfXhw8Levp7RzOuw6g"; // REPLACE WITH YOUR KEY
+
+        // --- Core Application State ---
+        let decks = [];
+        let currentView = 'dashboard';
+        let loading = false;
+        let userId = 'user_abc'; // In a real app, this would be dynamically set after authentication
+        let currentDeck = null;
+        let currentCardIndex = 0;
+        let isFlipped = false;
+        let flashcardToEdit = null;
+        let isEditing = false;
+        let clipboardMessage = '';
+        let showModal = false;
+        let modalMessage = '';
+
+        // --- Utility Functions ---
+        async function fetchWithExponentialBackoff(url, payload, retries = 3, method = 'POST') {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: method,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.status === 200) {
+                        return await response.json();
+                    } else if (response.status === 429 && i < retries - 1) {
+                        const delay = (2 ** i) * 1000 + Math.random() * 1000;
+                        console.log(`Rate limit exceeded. Retrying in ${delay.toFixed(2)}ms...`);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                    } else {
+                        throw new Error(`API Error: ${response.status} - ${response.statusText}`);
+                    }
+                } catch (error) {
+                    if (i === retries - 1) {
+                        console.error("API call failed after multiple retries:", error);
+                        throw error;
+                    }
+                    const delay = (2 ** i) * 1000 + Math.random() * 1000;
+                    console.log(`Request failed. Retrying in ${delay.toFixed(2)}ms...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        async function copyToClipboard(text) {
+            try {
+                // Using clipboard.writeText() is ideal, but may not work in iframes
+                // Use execCommand for broader compatibility in this environment
+                const el = document.createElement('textarea');
+                el.value = text;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                clipboardMessage = 'Copied!';
+                renderApp();
+                setTimeout(() => {
+                    clipboardMessage = '';
+                    renderApp();
+                }, 1500);
+            } catch (err) {
+                console.error('Could not copy text: ', err);
+            }
+        }
+
+        function showCustomModal(message) {
+            modalMessage = message;
+            showModal = true;
+            renderApp();
+            setTimeout(() => {
+                showModal = false;
+                modalMessage = '';
+                renderApp();
+            }, 2500);
+        }
+
+        // --- Data Management Functions (Simulated) ---
+        function saveDecks() {
+            localStorage.setItem(`decks_${userId}`, JSON.stringify(decks));
+        }
+
+        function loadDecks() {
+            const savedDecks = localStorage.getItem(`decks_${userId}`);
+            if (savedDecks) {
+                decks = JSON.parse(savedDecks);
+            }
+        }
+
+        // --- AI API Call ---
+        async function generateFlashcards(text, count = 5) {
+            const systemPrompt = `You are a helpful study assistant for students in classes 6-12. Your task is to extract ${count} key concepts, definitions, and facts from the provided text and convert them into a set of flashcards. Each flashcard must have a "question" and an "answer". The output must be a single JSON array of objects, where each object has a 'front' key for the question and a 'back' key for the answer.
+
+            Example JSON format:
+            [
+              { "front": "Question 1", "back": "Answer 1" },
+              { "front": "Question 2", "back": "Answer 2" }
+            ]
+
+            Ensure the questions are clear and the answers are concise.`;
+
+            const userQuery = `Generate flashcards from the following text:\n\n${text}`;
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: { responseMimeType: "application/json" }
+            };
+
+            const result = await fetchWithExponentialBackoff(url, payload);
+            const content = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (content) {
+                try {
+                    const parsedCards = JSON.parse(content);
+                    return parsedCards;
+                } catch (e) {
+                    console.error("Failed to parse JSON from AI response:", e);
+                    showCustomModal("Failed to generate flashcards. Please try again with different text.");
+                    return [];
+                }
+            }
+            return [];
+        }
+
+        // --- UI Rendering Functions ---
+        function renderDashboard() {
+            let html = `
+                <div class="fade-in">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4">My Decks</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            `;
+            if (decks.length === 0) {
+                html += `<p class="text-gray-500 col-span-full text-center">You don't have any decks yet. Create one to get started!</p>`;
+            } else {
+                decks.forEach((deck, index) => {
+                    html += `
+                        <div class="bg-blue-50 p-6 rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-shadow duration-300 transform hover:scale-105" onclick="handleViewDeck(${index})">
+                            <h3 class="text-xl font-semibold text-blue-700 mb-2">${deck.name}</h3>
+                            <p class="text-gray-600">${deck.cards.length} cards</p>
+                        </div>
+                    `;
+                });
+            }
+            html += `
+                    </div>
+                    <button class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50" onclick="handleCreateDeck()">
+                        Create New Deck
+                    </button>
+                </div>
+            `;
+            document.getElementById('content').innerHTML = html;
+        }
+
+        function renderCreateDeck() {
+            document.getElementById('content').innerHTML = `
+                <div class="fade-in max-w-lg mx-auto">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4">Create New Deck</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <input type="text" id="deckNameInput" placeholder="Enter deck name" class="w-full px-4 py-3 mb-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
+                        <h3 class="text-xl font-semibold text-gray-700 mb-3">AI-Powered Flashcard Generation</h3>
+                        <textarea id="aiTextInput" placeholder="Paste text from an NCERT book here..." rows="8" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none transition-shadow"></textarea>
+                        <div class="flex items-center space-x-2 my-4">
+                            <label for="cardCount" class="text-gray-600">Number of cards to generate:</label>
+                            <input type="number" id="cardCount" value="5" min="1" max="20" class="w-16 px-2 py-1 text-center rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <button id="generateBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50" onclick="handleGenerateFlashcards()">
+                            ${loading ? 'Generating...' : 'Auto-Generate Flashcards'}
+                        </button>
+                        ${loading ? `<div class="mt-4 text-center text-gray-500">Generating flashcards... please wait.</div>` : ''}
+                        <div class="text-center mt-4 text-gray-500">or</div>
+                        <button class="w-full mt-4 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleManualDeck()">
+                            Create Manually
+                        </button>
+                        <button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDashboard()">
+                            Back to Dashboard
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderManualDeck() {
+            document.getElementById('content').innerHTML = `
+                <div class="fade-in max-w-lg mx-auto">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4">Create Manually</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <input type="text" id="deckNameManual" placeholder="Enter deck name" class="w-full px-4 py-3 mb-4 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow">
+                        <div id="manualCardsContainer" class="space-y-4">
+                            <!-- Cards will be added here -->
+                        </div>
+                        <button class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50" onclick="addManualCard()">
+                            Add Card
+                        </button>
+                        <button class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50" onclick="saveManualDeck()">
+                            Save Deck
+                        </button>
+                        <button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDashboard()">
+                            Back to Dashboard
+                        </button>
+                    </div>
+                </div>
+            `;
+            addManualCard(); // Add the first card by default
+        }
+
+        function renderStudyDeck() {
+            if (!currentDeck || currentDeck.cards.length === 0) {
+                showCustomModal("This deck is empty. Please add some cards.");
+                currentView = 'dashboard';
+                renderApp();
+                return;
+            }
+
+            const card = currentDeck.cards[currentCardIndex];
+            const content = isFlipped ? card.back : card.front;
+
+            document.getElementById('content').innerHTML = `
+                <div class="fade-in max-w-md mx-auto">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4 text-center">Study Deck: ${currentDeck.name}</h2>
+                    <div class="relative flashcard" onclick="handleFlip()">
+                        <div id="flashcardInner" class="flashcard-inner ${isFlipped ? 'is-flipped' : ''}">
+                            <div class="flashcard-face flashcard-front">
+                                <div class="p-4">${card.front}</div>
+                            </div>
+                            <div class="flashcard-face flashcard-back">
+                                <div class="p-4">${card.back}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-6">
+                        <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handlePrevCard()">Prev</button>
+                        <span class="text-lg font-medium text-gray-600">${currentCardIndex + 1} / ${currentDeck.cards.length}</span>
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50" onclick="handleNextCard()">Next</button>
+                    </div>
+                    <button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDashboard()">
+                        Exit Study Mode
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderEditDeck() {
+            document.getElementById('content').innerHTML = `
+                <div class="fade-in max-w-lg mx-auto">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4">Editing Deck: ${currentDeck.name}</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div id="editCardsContainer" class="space-y-4">
+                            ${currentDeck.cards.map((card, index) => `
+                                <div class="bg-gray-100 p-4 rounded-lg border border-gray-200">
+                                    <h4 class="font-semibold text-sm text-gray-700 mb-2">Card ${index + 1}</h4>
+                                    <input type="text" id="front-${index}" value="${card.front}" placeholder="Front of card" class="w-full px-3 py-2 mb-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="back-${index}" value="${card.back}" placeholder="Back of card" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <div class="flex justify-end mt-2">
+                                        <button class="text-red-500 hover:text-red-700 font-medium text-sm" onclick="removeCardFromEdit(${index})">Remove</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50" onclick="saveEditedDeck()">
+                            Save Changes
+                        </button>
+                        <button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDeckList()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderApp() {
+            const appElement = document.getElementById('app');
+            let modalHtml = '';
+            if (showModal) {
+                modalHtml = `
+                    <div class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
+                        <div class="bg-white p-6 rounded-xl shadow-lg transform scale-100 transition-transform duration-300 ease-in-out">
+                            <p class="text-center text-lg font-semibold">${modalMessage}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            if (currentView === 'dashboard') {
+                renderDashboard();
+            } else if (currentView === 'createDeck') {
+                renderCreateDeck();
+            } else if (currentView === 'manualDeck') {
+                renderManualDeck();
+            } else if (currentView === 'studyDeck') {
+                renderStudyDeck();
+            } else if (currentView === 'deckList') {
+                renderDeckList();
+            } else if (currentView === 'editDeck') {
+                renderEditDeck();
+            }
+            appElement.innerHTML += modalHtml;
+        }
+
+        // --- Event Handlers ---
+        function handleCreateDeck() {
+            currentView = 'createDeck';
+            renderApp();
+        }
+
+        function handleManualDeck() {
+            currentView = 'manualDeck';
+            renderApp();
+        }
+
+        async function handleGenerateFlashcards() {
+            const text = document.getElementById('aiTextInput').value;
+            const deckName = document.getElementById('deckNameInput').value;
+            const count = parseInt(document.getElementById('cardCount').value, 10);
+
+            if (!deckName) {
+                showCustomModal("Please enter a name for the new deck.");
+                return;
+            }
+
+            if (!text) {
+                showCustomModal("Please paste some text to generate flashcards.");
+                return;
+            }
+
+            loading = true;
+            renderCreateDeck();
+
+            try {
+                const newCards = await generateFlashcards(text, count);
+                if (newCards.length > 0) {
+                    decks.push({ name: deckName, cards: newCards });
+                    saveDecks();
+                    showCustomModal("Flashcards generated and saved successfully!");
+                    currentView = 'dashboard';
+                }
+            } catch (error) {
+                showCustomModal("Failed to generate flashcards. Please check your API key and try again.");
+            } finally {
+                loading = false;
+                renderApp();
+            }
+        }
+
+        function addManualCard() {
+            const container = document.getElementById('manualCardsContainer');
+            const newCardIndex = container.children.length;
+            const cardHtml = `
+                <div class="bg-gray-100 p-4 rounded-lg border border-gray-200">
+                    <h4 class="font-semibold text-sm text-gray-700 mb-2">Card ${newCardIndex + 1}</h4>
+                    <input type="text" id="front-manual-${newCardIndex}" placeholder="Front of card" class="w-full px-3 py-2 mb-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="text" id="back-manual-${newCardIndex}" placeholder="Back of card" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div class="flex justify-end mt-2">
+                        <button class="text-red-500 hover:text-red-700 font-medium text-sm" onclick="this.parentElement.parentElement.remove()">Remove</button>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', cardHtml);
+        }
+
+        function saveManualDeck() {
+            const deckName = document.getElementById('deckNameManual').value;
+            if (!deckName) {
+                showCustomModal("Please enter a name for your deck.");
+                return;
+            }
+
+            const manualCards = [];
+            const cardElements = document.querySelectorAll('#manualCardsContainer > div');
+            cardElements.forEach((cardEl, index) => {
+                const front = document.getElementById(`front-manual-${index}`).value;
+                const back = document.getElementById(`back-manual-${index}`).value;
+                if (front || back) {
+                    manualCards.push({ front, back });
+                }
+            });
+
+            if (manualCards.length === 0) {
+                showCustomModal("Please add at least one card to save the deck.");
+                return;
+            }
+
+            decks.push({ name: deckName, cards: manualCards });
+            saveDecks();
+            showCustomModal("Deck saved successfully!");
+            currentView = 'dashboard';
+            renderApp();
+        }
+
+        function handleViewDeck(index) {
+            currentDeck = decks[index];
+            currentView = 'deckList';
+            renderApp();
+        }
+
+        function renderDeckList() {
+            document.getElementById('content').innerHTML = `
+                <div class="fade-in max-w-lg mx-auto">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-4">Deck: ${currentDeck.name}</h2>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-gray-600">Total cards: ${currentDeck.cards.length}</p>
+                            <div class="flex space-x-2">
+                                <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md" onclick="handleStudyDeck()">Study</button>
+                                <button class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md" onclick="handleEditDeck()">Edit</button>
+                                <button class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full transition-all duration-300 shadow-md" onclick="handleDeleteDeck()">Delete</button>
+                            </div>
+                        </div>
+                        <div class="space-y-4 max-h-96 overflow-y-auto">
+                            ${currentDeck.cards.map((card, index) => `
+                                <div class="bg-gray-100 p-4 rounded-lg border border-gray-200">
+                                    <h4 class="font-semibold text-sm text-gray-700 mb-2">Card ${index + 1}</h4>
+                                    <p class="text-gray-800 font-medium">Q: ${card.front}</p>
+                                    <p class="text-gray-600 text-sm">A: ${card.back}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="w-full mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50" onclick="handleBackToDashboard()">
+                            Back to Dashboard
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleStudyDeck() {
+            currentView = 'studyDeck';
+            currentCardIndex = 0;
+            isFlipped = false;
+            renderApp();
+        }
+
+        function handleFlip() {
+            isFlipped = !isFlipped;
+            renderApp();
+        }
+
+        function handleNextCard() {
+            isFlipped = false;
+            currentCardIndex = (currentCardIndex + 1) % currentDeck.cards.length;
+            renderApp();
+        }
+
+        function handlePrevCard() {
+            isFlipped = false;
+            currentCardIndex = (currentCardIndex - 1 + currentDeck.cards.length) % currentDeck.cards.length;
+            renderApp();
+        }
+
+        function handleDeleteDeck() {
+            if (confirm(`Are you sure you want to delete the deck "${currentDeck.name}"?`)) {
+                decks = decks.filter(deck => deck.name !== currentDeck.name);
+                saveDecks();
+                currentDeck = null;
+                showCustomModal("Deck deleted successfully.");
+                currentView = 'dashboard';
+                renderApp();
+            }
+        }
+
+        function handleEditDeck() {
+            currentView = 'editDeck';
+            renderApp();
+        }
+
+        function saveEditedDeck() {
+            const editedCards = [];
+            const cardElements = document.querySelectorAll('#editCardsContainer > div');
+            cardElements.forEach((cardEl, index) => {
+                const front = document.getElementById(`front-${index}`).value;
+                const back = document.getElementById(`back-${index}`).value;
+                editedCards.push({ front, back });
+            });
+            currentDeck.cards = editedCards;
+            saveDecks();
+            showCustomModal("Deck updated successfully!");
+            currentView = 'deckList';
+            renderApp();
+        }
+
+        function removeCardFromEdit(indexToRemove) {
+            currentDeck.cards.splice(indexToRemove, 1);
+            renderEditDeck(); // Re-render to update indices
+        }
+
+        function handleBackToDeckList() {
+            currentView = 'deckList';
+            renderApp();
+        }
+
+        function handleBackToDashboard() {
+            currentView = 'dashboard';
+            currentDeck = null;
+            renderApp();
+        }
+
+        // --- Initialize App ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDecks();
+            renderApp();
+        });
+    </script>
+</body>
+</html>
